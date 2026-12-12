@@ -17,8 +17,11 @@ public class BookingService {
         }
     }
 
-    public void bookSeat(String seatId, String user) {
+    public void bookSeat(String seatId, String user)  {
         Seat seat = getSeatOrThrow(seatId);
+        if (user == null || user.isBlank()) {
+            throw new IllegalArgumentException("User cannot be empty");
+        }
         seat.book(user);
     }
 
