@@ -14,7 +14,10 @@ public class Seat {
         this.bookedBy = null; // default value of reference variable
     }
 
-    public void book(String user) {
+    public synchronized  void  book(String user) {
+        if (this.booked) {
+            throw new SeatAlreadyBookedException("Seat " + seatId + " is already booked!");
+        }
         this.booked = true;
         this.bookedBy = user;
     }
